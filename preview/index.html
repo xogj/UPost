@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UPost — Static UI Preview</title>
+    <!-- Reuses the REAL design tokens + shell styles from the app. Google Fonts
+         @import inside tokens.css will silently fall back to system fonts when
+         offline. No build step, no network required to view this file. -->
+    <link rel="stylesheet" href="../src/styles/globals.css" />
+    <style>
+      /* Component-level styles (the React components use inline styles; these
+         mirror them so the static preview matches the app's look). */
+      .card {
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 42px;
+        padding: 0 16px;
+        border-radius: var(--radius-md);
+        font: 600 15px var(--font-sans);
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .btn-sm {
+        height: 34px;
+        padding: 0 12px;
+        font-size: 14px;
+        border-radius: var(--radius-sm);
+      }
+      .btn-primary {
+        background: var(--action-primary);
+        color: var(--action-primary-text);
+      }
+      .btn-secondary {
+        background: var(--surface-card);
+        color: var(--text-strong);
+        border-color: var(--border-default);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 24px;
+        padding: 0 10px;
+        border-radius: var(--radius-pill);
+        font: 600 12.5px var(--font-sans);
+      }
+      .badge .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+      }
+      .b-queued { background: var(--status-queued-soft); color: var(--blue-700); }
+      .b-queued .dot { background: var(--status-queued); }
+      .b-review { background: var(--status-review-soft); color: var(--yellow-600); }
+      .b-review .dot { background: var(--status-review); }
+      .b-published { background: var(--status-posting-soft); color: var(--mint-700); }
+      .b-published .dot { background: var(--mint-600); }
+      .b-neutral { background: var(--ink-100); color: var(--ink-700); }
+      .b-neutral .dot { background: var(--ink-400); }
+      .b-posting { background: var(--status-posting-soft); color: var(--mint-700); }
+      .b-posting .dot { background: var(--status-posting); }
+      .view { display: none; }
+      .view.active { display: block; }
+      .pillbar {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        background: var(--surface-sunken);
+        border-radius: var(--radius-md);
+      }
+      .pillbar button {
+        border: none;
+        cursor: pointer;
+        padding: 8px 16px;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--text-muted);
+        font: 600 14px var(--font-sans);
+      }
+      .pillbar button.on {
+        background: var(--surface-card);
+        color: var(--text-strong);
+        box-shadow: var(--shadow-xs);
+      }
+      .preview-flag {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 50;
+        background: var(--ink-900);
+        color: #fff;
+        font: 600 12.5px var(--font-sans);
+        padding: 8px 14px;
+        border-radius: var(--radius-pill);
+        box-shadow: var(--shadow-lg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Sidebar -->
+      <aside class="side">
+        <div class="side-logo">
+          <img src="../public/brand/upost-logo.svg" height="30" alt="UPost" />
+        </div>
+        <a class="side-cta" href="#" onclick="return false">＋ New listing</a>
+        <nav class="side-nav">
+          <a class="side-navitem active" data-nav="dashboard" href="#" onclick="show('dashboard');return false">▦ Dashboard</a>
+          <a class="side-navitem" data-nav="listings" href="#" onclick="show('listings');return false">▢ Listings</a>
+          <a class="side-navitem" data-nav="calendar" href="#" onclick="show('calendar');return false">▤ Calendar</a>
+          <a class="side-navitem" data-nav="brand" href="#" onclick="show('brand');return false">⚙ Brand kit</a>
+        </nav>
+        <div class="side-secttl">Channels</div>
+        <div>
+          <div class="side-chan"><span class="tile" style="background:var(--upost-coral)">I</span>Instagram<span style="width:7px;height:7px;border-radius:999px;background:var(--upost-mint);margin-left:auto"></span></div>
+          <div class="side-chan"><span class="tile" style="background:var(--upost-blue)">F</span>Facebook<span style="width:7px;height:7px;border-radius:999px;background:var(--ink-300);margin-left:auto"></span></div>
+          <div class="side-chan"><span class="tile" style="background:var(--upost-ink)">X</span>X / Twitter<span style="width:7px;height:7px;border-radius:999px;background:var(--ink-300);margin-left:auto"></span></div>
+          <div class="side-chan"><span class="tile" style="background:var(--upost-mint)">T</span>TikTok<span style="width:7px;height:7px;border-radius:999px;background:var(--ink-300);margin-left:auto"></span></div>
+        </div>
+        <div class="side-user">
+          <span style="width:34px;height:34px;border-radius:999px;background:var(--blue-500);color:#fff;font:700 14px var(--font-sans);display:inline-flex;align-items:center;justify-content:center">MC</span>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--text-strong)">Mia Chen</div>
+            <div style="font-size:12px;color:var(--text-muted)">Studio North Realty</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="sub" id="pageSub">Last 7 days</div>
+          </div>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+            <div class="topbar-search">🔍 <input placeholder="Search listings…" /></div>
+            <button class="btn btn-secondary btn-sm">Export</button>
+          </div>
+        </header>
+
+        <div class="body">
+          <!-- DASHBOARD -->
+          <section class="view active canvas" id="view-dashboard">
+            <div class="row" style="margin-bottom:16px;justify-content:space-between">
+              <span class="eyebrow">Overview</span>
+              <div class="pillbar"><button class="on">Week</button><button>Month</button><button>Quarter</button></div>
+            </div>
+            <div class="grid-4" style="margin-bottom:16px">
+              <div class="card"><div class="muted" style="font-size:13.5px;font-weight:500;margin-bottom:12px">Posts published</div><div style="font-size:32px;font-weight:800;color:var(--text-strong);line-height:1">48</div><div style="margin-top:8px;font-size:13px;font-weight:600;color:var(--mint-700)">▲ +12% <span style="color:var(--text-subtle);font-weight:500">vs last week</span></div></div>
+              <div class="card"><div class="muted" style="font-size:13.5px;font-weight:500;margin-bottom:12px">Reach</div><div style="font-size:32px;font-weight:800;color:var(--text-strong);line-height:1">124K</div><div style="margin-top:8px;font-size:13px;font-weight:600;color:var(--mint-700)">▲ +8.4% <span style="color:var(--text-subtle);font-weight:500">vs last week</span></div></div>
+              <div class="card"><div class="muted" style="font-size:13.5px;font-weight:500;margin-bottom:12px">Engagement</div><div style="font-size:32px;font-weight:800;color:var(--text-strong);line-height:1">6.2%</div><div style="margin-top:8px;font-size:13px;font-weight:600;color:var(--mint-700)">▲ +1.1% <span style="color:var(--text-subtle);font-weight:500">vs last week</span></div></div>
+              <div class="card"><div class="muted" style="font-size:13.5px;font-weight:500;margin-bottom:12px">Failed posts</div><div style="font-size:32px;font-weight:800;color:var(--text-strong);line-height:1">2</div><div style="margin-top:8px;font-size:13px;font-weight:600;color:var(--mint-700)">▼ -3 <span style="color:var(--text-subtle);font-weight:500">vs last week</span></div></div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="row" style="margin-bottom:20px"><h2 style="font-size:16px;margin:0">Engagement by day</h2><span class="muted" style="margin-left:auto;font-size:13px">This week</span></div>
+              <div style="display:flex;align-items:flex-end;gap:14px;height:200px;padding-bottom:26px;position:relative" id="bars"></div>
+            </div>
+            <div class="card">
+              <h2 style="font-size:16px;margin:0 0 14px">Top performing channels</h2>
+              <div class="col" style="gap:12px" id="chans"></div>
+            </div>
+          </section>
+
+          <!-- LISTINGS -->
+          <section class="view canvas" id="view-listings">
+            <div class="grid-3" id="listingGrid"></div>
+          </section>
+
+          <!-- CALENDAR -->
+          <section class="view canvas" id="view-calendar">
+            <div class="card"><h2 style="font-size:16px;margin:0 0 6px">Content calendar</h2><p class="muted" style="margin:0;font-size:14px">Week view with scheduled & published posts (see the live app for the full grid).</p></div>
+          </section>
+
+          <!-- BRAND -->
+          <section class="view canvas" id="view-brand">
+            <div class="grid-2" style="align-items:start">
+              <div class="card">
+                <h2 style="font-size:16px;margin:0 0 16px">Identity</h2>
+                <div class="col" style="gap:12px">
+                  <div style="font-size:14px;font-weight:600">Studio North Realty</div>
+                  <div class="muted" style="font-size:13.5px">(555) 012-3456 · studionorth.example.com</div>
+                </div>
+              </div>
+              <div class="card">
+                <h2 style="font-size:16px;margin:0 0 16px">Colors</h2>
+                <div class="grid-2" id="swatches"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-flag">Static UI preview · run <code>npm run dev</code> for the live app</div>
+
+    <script>
+      const TITLES = {
+        dashboard: ['Dashboard', 'Last 7 days'],
+        listings: ['Listings', 'Your property campaigns'],
+        calendar: ['Content calendar', 'Scheduled & published posts'],
+        brand: ['Brand kit', 'Applied to every generated post'],
+      };
+      function show(v) {
+        document.querySelectorAll('.view').forEach((s) => s.classList.remove('active'));
+        document.getElementById('view-' + v).classList.add('active');
+        document.querySelectorAll('.side-navitem').forEach((a) =>
+          a.classList.toggle('active', a.dataset.nav === v),
+        );
+        document.getElementById('pageTitle').textContent = TITLES[v][0];
+        document.getElementById('pageSub').textContent = TITLES[v][1];
+      }
+
+      // Bar chart
+      const BARS = [62, 88, 54, 95, 78, 40, 33];
+      const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const best = Math.max(...BARS);
+      document.getElementById('bars').innerHTML = BARS.map((v, i) => `
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px">${v}</div>
+          <div style="width:100%;max-width:54px;height:${v}%;background:${v === best ? 'var(--upost-mint)' : 'var(--blue-200)'};border-radius:var(--radius-sm) var(--radius-sm) 4px 4px"></div>
+          <div style="position:absolute;bottom:0;font-size:12.5px;color:var(--text-muted);font-weight:500">${DAYS[i]}</div>
+        </div>`).join('');
+
+      // Channels
+      const CH = [['Instagram', 'var(--upost-coral)', 82], ['Facebook', 'var(--upost-blue)', 64], ['TikTok', 'var(--upost-mint)', 41]];
+      document.getElementById('chans').innerHTML = CH.map(([n, c, v]) => `
+        <div class="row" style="gap:12px">
+          <span style="width:20px;height:20px;border-radius:var(--radius-xs);background:${c};color:#fff;font:700 11px var(--font-sans);display:inline-flex;align-items:center;justify-content:center">${n[0]}</span>
+          <span style="width:90px;font-size:14px;color:var(--text-body);font-weight:500">${n}</span>
+          <div style="flex:1;height:8px;background:var(--surface-sunken);border-radius:999px;overflow:hidden"><div style="width:${v}%;height:100%;background:${c};border-radius:999px"></div></div>
+          <span style="width:40px;text-align:right;font-size:13px;font-weight:600;color:var(--text-muted)">${v}%</span>
+        </div>`).join('');
+
+      // Listings
+      const LST = [
+        ['128 Maple Ave', '$729,000', 24, 'Scheduled', 'queued'],
+        ['40 Harbor View Dr', '$1,250,000', 18, 'Needs review', 'review'],
+        ['9 Birchwood Ct', '$455,000', 31, 'Published', 'published'],
+        ['512 Elm St #3B', '$389,000', 12, 'Draft', 'neutral'],
+      ];
+      document.getElementById('listingGrid').innerHTML = LST.map(([a, p, n, s, t]) => `
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="height:150px;background:linear-gradient(135deg,var(--blue-100),var(--mint-100));display:flex;align-items:center;justify-content:center;color:var(--ink-400);font-size:13px">photos</div>
+          <div style="padding:16px">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <span style="font-size:15px;font-weight:700;color:var(--text-strong)">${p}</span>
+              <span class="badge b-${t}"><span class="dot"></span>${s}</span>
+            </div>
+            <div class="muted" style="font-size:13.5px">📍 ${a}</div>
+            <div style="margin-top:10px;font-size:12.5px;color:var(--text-subtle)">${n} photos</div>
+          </div>
+        </div>`).join('');
+
+      // Swatches
+      const SW = [['Signal Ink', 'var(--upost-ink)'], ['Queue Mint', 'var(--upost-mint)'], ['Post Blue', 'var(--upost-blue)'], ['Boost Coral', 'var(--upost-coral)']];
+      document.getElementById('swatches').innerHTML = SW.map(([n, v]) => `
+        <div class="row" style="gap:10px">
+          <span style="width:36px;height:36px;border-radius:var(--radius-sm);background:${v};border:1px solid var(--border-subtle)"></span>
+          <span style="font-size:13.5px;font-weight:500;color:var(--text-body)">${n}</span>
+        </div>`).join('');
+    </script>
+  </body>
+</html>

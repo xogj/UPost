@@ -1,0 +1,147 @@
+/* ============================================================
+   UPost design tokens — ported from the UPost Design System
+   handoff (colors / typography / spacing / radii / shadows).
+   Reference the semantic aliases (--text-strong, --surface-card,
+   --action-accent, …) in product code, not the raw ramps.
+   ============================================================ */
+:root {
+  /* ---- Brand palette (raw) ---- */
+  --upost-ink: #101828;
+  --upost-mint: #2ee6a6;
+  --upost-blue: #4e8cff;
+  --upost-coral: #ff6b57;
+  --upost-yellow: #ffd166;
+  --upost-cloud: #f7fafc;
+  --upost-white: #ffffff;
+
+  /* ---- Ink ramp ---- */
+  --ink-900: #101828;
+  --ink-800: #1d2939;
+  --ink-700: #344054;
+  --ink-600: #475467;
+  --ink-500: #667085;
+  --ink-400: #98a2b3;
+  --ink-300: #d0d5dd;
+  --ink-200: #e4e7ec;
+  --ink-100: #eef1f5;
+  --ink-50: #f7fafc;
+
+  /* ---- Mint ramp ---- */
+  --mint-700: #0e8c63;
+  --mint-600: #14a878;
+  --mint-500: #2ee6a6;
+  --mint-200: #b6f5df;
+  --mint-100: #e4fbf2;
+
+  /* ---- Blue ramp ---- */
+  --blue-700: #2e5fcc;
+  --blue-600: #3b72e6;
+  --blue-500: #4e8cff;
+  --blue-200: #c5d9ff;
+  --blue-100: #eaf1ff;
+
+  /* ---- Coral ramp ---- */
+  --coral-700: #d94535;
+  --coral-600: #f25444;
+  --coral-500: #ff6b57;
+  --coral-200: #ffcfc7;
+  --coral-100: #ffeeea;
+
+  /* ---- Yellow ramp ---- */
+  --yellow-600: #e6b33d;
+  --yellow-500: #ffd166;
+  --yellow-200: #ffedbd;
+  --yellow-100: #fff8e6;
+
+  /* ---- Semantic: text ---- */
+  --text-strong: var(--ink-900);
+  --text-body: var(--ink-700);
+  --text-muted: var(--ink-500);
+  --text-subtle: var(--ink-400);
+  --text-inverse: var(--upost-white);
+  --text-link: var(--blue-600);
+
+  /* ---- Semantic: surfaces ---- */
+  --surface-page: var(--upost-cloud);
+  --surface-card: var(--upost-white);
+  --surface-sunken: var(--ink-50);
+  --surface-ink: var(--ink-900);
+
+  /* ---- Semantic: borders ---- */
+  --border-subtle: var(--ink-200);
+  --border-default: var(--ink-300);
+  --border-strong: var(--ink-400);
+  --border-focus: var(--blue-500);
+
+  /* ---- Semantic: actions ---- */
+  --action-primary: var(--ink-900);
+  --action-primary-hover: var(--ink-800);
+  --action-primary-text: var(--upost-white);
+  --action-accent: var(--mint-500);
+  --action-accent-hover: var(--mint-600);
+  --action-accent-text: var(--ink-900);
+
+  /* ---- Semantic: status (automation/publish states) ---- */
+  --status-queued: var(--blue-500);
+  --status-posting: var(--mint-500);
+  --status-published: var(--mint-600);
+  --status-review: var(--yellow-500);
+  --status-alert: var(--coral-500);
+  --status-queued-soft: var(--blue-100);
+  --status-posting-soft: var(--mint-100);
+  --status-review-soft: var(--yellow-100);
+  --status-alert-soft: var(--coral-100);
+
+  /* ---- Typography ---- */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-caps: 0.08em;
+
+  /* ---- Spacing (8px grid) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---- Radii (rounded rectangles under 20px) ---- */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows (soft, low) ---- */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.04);
+  --shadow-lg: 0 12px 28px rgba(16, 24, 40, 0.1), 0 4px 8px rgba(16, 24, 40, 0.05);
+  --shadow-xl: 0 24px 48px rgba(16, 24, 40, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(78, 140, 255, 0.35);
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* ---- Layout ---- */
+  --container-max: 1200px;
+  --sidebar-width: 248px;
+}

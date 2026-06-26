@@ -1,0 +1,17 @@
+<svg width="1400" height="420" viewBox="0 0 1400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>UPost logo</title>
+  <rect width="1400" height="420" fill="none"/>
+  <g transform="translate(72 52)">
+    <rect x="0" y="0" width="316" height="316" rx="74" fill="#101828"/>
+    <path d="M94 91v100c0 52 30 84 73 84s73-32 73-84V91" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+    <path d="M167 213V83" stroke="#2EE6A6" stroke-width="24" stroke-linecap="round"/>
+    <path d="M124 124l43-43 43 43" stroke="#2EE6A6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="252" cy="64" r="24" fill="#FF6B57"/>
+    <path d="M56 252h68" stroke="#4E8CFF" stroke-width="18" stroke-linecap="round"/>
+    <path d="M56 218h42" stroke="#FFD166" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(442 100)">
+    <text x="0" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="126" font-weight="800" fill="#101828">UPost</text>
+    <text x="8" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="600" fill="#334155">Automatic posting, timed to perform.</text>
+  </g>
+</svg>

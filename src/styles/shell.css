@@ -1,0 +1,208 @@
+/* App shell layout — ported from the DS wire.css chrome. */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.side {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--surface-card);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.side-logo {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px 22px;
+}
+.side-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  margin-bottom: 18px;
+  border: none;
+  cursor: pointer;
+  background: var(--upost-mint);
+  color: var(--ink-900);
+  border-radius: var(--radius-md);
+  font: 700 15px var(--font-sans);
+  text-decoration: none;
+}
+.side-cta:hover {
+  background: var(--mint-600);
+  text-decoration: none;
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.side-navitem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 40px;
+  padding: 0 12px;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  font: 500 15px var(--font-sans);
+  text-decoration: none;
+}
+.side-navitem:hover {
+  background: var(--surface-sunken);
+  text-decoration: none;
+}
+.side-navitem.active {
+  background: var(--surface-sunken);
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.side-secttl {
+  font: 700 11px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin: 24px 0 10px;
+  padding: 0 12px;
+}
+.side-chan {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--text-body);
+  padding: 0 12px;
+  height: 30px;
+}
+.side-chan .tile {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-xs);
+  color: #fff;
+  font: 700 10px var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.side-user {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar h1 {
+  font: 700 22px var(--font-sans);
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.topbar .sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-md);
+  width: 220px;
+}
+.topbar-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font: 14px var(--font-sans);
+  color: var(--text-strong);
+  width: 100%;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 24px 28px;
+  overflow: auto;
+}
+.canvas {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  cursor: pointer;
+}
+.scrim {
+  display: none;
+}
+
+/* ---- Responsive: collapse sidebar into a drawer ---- */
+@media (max-width: 900px) {
+  .side {
+    position: fixed;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+  body.nav-open .side {
+    transform: translateX(0);
+  }
+  .hamburger {
+    display: inline-flex;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 24, 40, 0.4);
+    z-index: 15;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-base);
+  }
+  body.nav-open .scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .topbar-search {
+    display: none;
+  }
+}

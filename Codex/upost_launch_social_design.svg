@@ -1,0 +1,53 @@
+<svg width="1080" height="1350" viewBox="0 0 1080 1350" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>UPost launch social design</title>
+  <rect width="1080" height="1350" fill="#F7FAFC"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#bg)"/>
+  <circle cx="940" cy="166" r="92" fill="#FFD166"/>
+  <circle cx="130" cy="1130" r="128" fill="#2EE6A6" opacity=".55"/>
+  <rect x="72" y="72" width="936" height="1206" rx="56" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="3"/>
+  <g transform="translate(116 116)">
+    <rect x="0" y="0" width="92" height="92" rx="25" fill="#101828"/>
+    <path d="M29 27v29c0 16 9 26 22 26s22-10 22-26V27" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+    <path d="M51 63V23" stroke="#2EE6A6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M38 36l13-13 13 13" stroke="#2EE6A6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="116" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#101828">UPost</text>
+  </g>
+  <text x="116" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="82" font-weight="850" fill="#101828">Your content</text>
+  <text x="116" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="82" font-weight="850" fill="#101828">keeps moving.</text>
+  <text x="116" y="514" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="600" fill="#334155">Plan once. Queue everywhere. Let UPost publish at the right moment across every channel.</text>
+  <rect x="116" y="610" width="848" height="360" rx="34" fill="#101828"/>
+  <g transform="translate(162 664)">
+    <rect x="0" y="0" width="166" height="222" rx="24" fill="#4E8CFF"/>
+    <rect x="22" y="24" width="122" height="22" rx="11" fill="#FFFFFF" opacity=".75"/>
+    <rect x="22" y="62" width="82" height="22" rx="11" fill="#FFFFFF" opacity=".45"/>
+    <path d="M36 168h94" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+    <path d="M36 136h62" stroke="#FFD166" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(374 664)">
+    <rect x="0" y="0" width="166" height="222" rx="24" fill="#2EE6A6"/>
+    <circle cx="83" cy="83" r="42" fill="#101828" opacity=".9"/>
+    <path d="M83 129V56" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+    <path d="M58 81l25-25 25 25" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M35 174h96" stroke="#101828" stroke-width="15" stroke-linecap="round" opacity=".35"/>
+  </g>
+  <g transform="translate(586 664)">
+    <rect x="0" y="0" width="166" height="222" rx="24" fill="#FF6B57"/>
+    <rect x="30" y="32" width="106" height="118" rx="20" fill="#FFFFFF" opacity=".9"/>
+    <path d="M50 66h66M50 94h66M50 122h42" stroke="#101828" stroke-width="10" stroke-linecap="round" opacity=".65"/>
+    <circle cx="130" cy="166" r="22" fill="#FFD166"/>
+  </g>
+  <g transform="translate(798 664)">
+    <rect x="0" y="0" width="120" height="222" rx="24" fill="#FFFFFF" opacity=".12"/>
+    <path d="M34 62h54M34 101h54M34 140h36" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <rect x="116" y="1040" width="246" height="72" rx="36" fill="#101828"/>
+  <text x="158" y="1089" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">Start posting</text>
+  <text x="116" y="1188" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#101828">Built for creators, brands, and teams that move fast.</text>
+  <defs>
+    <linearGradient id="bg" x1="20" y1="0" x2="1060" y2="1350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEF4FF"/>
+      <stop offset=".52" stop-color="#F7FAFC"/>
+      <stop offset="1" stop-color="#E8FFF6"/>
+    </linearGradient>
+  </defs>
+</svg>

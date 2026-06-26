@@ -1,0 +1,8 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UPost app icon">
+  <rect width="80" height="80" rx="20" fill="#101828"></rect>
+  
+  <path d="M24 22 V40 a16 16 0 0 0 32 0 V22" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none"></path>
+  
+  <path d="M40 54 V28" stroke="#2EE6A6" stroke-width="7" stroke-linecap="round"></path>
+  <path d="M30.5 37.5 L40 28 L49.5 37.5" stroke="#2EE6A6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+</svg>

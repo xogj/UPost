@@ -1,0 +1,19 @@
+# Security headers for the static SPA. This file is copied verbatim into dist/
+# at build time and is read by Netlify and Cloudflare Pages. If you deploy to
+# Vercel/Amplify/nginx/etc., port these same headers to that platform's config
+# (see SECURITY_AUDIT.md → "Security headers").
+#
+# CSP notes for this stack:
+#   - script-src 'self'        Vite emits external module scripts (no inline JS).
+#   - style-src 'unsafe-inline' the design system applies inline style={{…}}.
+#   - connect-src https: wss:  Supabase REST/Realtime + Cloudinary upload. Tighten
+#                              to your exact project URLs once they're fixed.
+#   - form-action … stripe     Checkout/Portal redirects.
+#   - frame-ancestors 'none'   anti-clickjacking (supersedes X-Frame-Options).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com; font-src 'self' data:; connect-src 'self' https: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; object-src 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload

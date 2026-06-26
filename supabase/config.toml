@@ -1,0 +1,51 @@
+# Supabase local development config.
+# Run `supabase start` to boot Postgres, Auth, Storage, and Studio locally.
+project_id = "upost"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+
+[db]
+port = 54322
+major_version = 16
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+
+[storage]
+enabled = true
+# Listing photos (originals + edited) live in this bucket.
+[storage.buckets.listing-media]
+public = false
+file_size_limit = "25MiB"
+allowed_mime_types = ["image/jpeg", "image/png", "image/webp", "image/heic"]
+
+# Brand assets (team logos). Public so the logo_url can render directly in the
+# UI and in generated creatives.
+[storage.buckets.brand-assets]
+public = true
+file_size_limit = "5MiB"
+allowed_mime_types = ["image/jpeg", "image/png", "image/webp", "image/svg+xml"]
+
+[functions]
+# User-invoked functions (default verify_jwt = true): generate-content,
+# publish-post, process-images. These two are NOT called with a user JWT:
+#  - dispatch-due-posts is poked by pg_cron and authorizes via CRON_SECRET.
+#  - connect-social handles a browser OAuth redirect from Meta (no JWT on the
+#    callback); it validates a signed state param itself.
+[functions.dispatch-due-posts]
+verify_jwt = false
+[functions.connect-social]
+verify_jwt = false
+# Stripe signs webhook requests (no user JWT); the function verifies the
+# stripe-signature header itself against STRIPE_WEBHOOK_SECRET.
+[functions.stripe-webhook]
+verify_jwt = false
