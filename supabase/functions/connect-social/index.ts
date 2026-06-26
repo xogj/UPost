@@ -144,8 +144,12 @@ Deno.serve(async (req) => {
     const back = (status, msg) =>
       Response.redirect(`${appUrl}/settings/brand?${new URLSearchParams({ [status]: msg })}`, 302);
 
-    const error = url.searchParams.get('error_description') || url.searchParams.get('error');
-    if (error) return back('connect_error', error);
+    // Instagram sends ?error / ?error_description when the user denies access.
+    // Do NOT reflect the raw value back into the app UI — an attacker can craft a
+    // callback URL with an arbitrary error_description to display a misleading
+    // (phishing) message. Collapse any provider error to one fixed string.
+    const denied = url.searchParams.has('error_description') || url.searchParams.has('error');
+    if (denied) return back('connect_error', 'Instagram authorization was denied or failed.');
 
     const code = url.searchParams.get('code');
     const state = url.searchParams.get('state');

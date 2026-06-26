@@ -74,7 +74,14 @@ function listingBrief(listing, brand) {
     lines.push(`Size: ${listing.sqft.toLocaleString('en-US')} sqft`);
   if (Array.isArray(listing.highlights) && listing.highlights.length)
     lines.push(`Highlights: ${listing.highlights.join(', ')}`);
-  if (brand?.disclaimer) lines.push(`Required disclaimer to append: ${brand.disclaimer}`);
+  // The disclaimer is team-editable free text that gets embedded in the prompt,
+  // so it's a prompt-injection surface. Cap its length to bound how much
+  // instruction-like text a team member can inject (only affects that team's
+  // own captions, but keeps generation predictable).
+  if (brand?.disclaimer) {
+    const disclaimer = String(brand.disclaimer).slice(0, 300);
+    lines.push(`Required disclaimer to append: ${disclaimer}`);
+  }
   return lines.join('\n');
 }
 
