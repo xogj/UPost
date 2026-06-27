@@ -7,7 +7,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 // no longer reads). Mirrors the same rule set: recommended + React + hooks,
 // JSX runtime (no need to import React), prop-types off (this app uses plain JS).
 export default [
-  { ignores: ['dist/', 'node_modules/', 'supabase/functions/**'] },
+  { ignores: ['dist/', 'node_modules/'] },
   js.configs.recommended,
   {
     files: ['**/*.{js,jsx,mjs,cjs}'],

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Create the UPost Stripe Products + Prices (Creator/Studio/Team × month/year)
-// and print the STRIPE_PRICE_* env lines to paste into supabase/functions/.env.
+// and print the STRIPE_PRICE_* env lines to paste into supabase/functions/.env
+// (paths in backend/ are relative to the backend/ directory).
 //
 // Idempotency: products are looked up by metadata.upost_plan; re-running reuses
 // the product and only adds prices that don't already exist for that interval.

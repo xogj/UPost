@@ -8,8 +8,31 @@ UPost — automated social media ad creation for real estate agents. Agents uplo
 listing photos; UPost edits them, generates captions/creatives, and
 auto-publishes to Instagram on a schedule (Facebook, X/Twitter, TikTok planned).
 
-Full product & functional spec: [`ClaudeDesign/PRODUCT_SPEC.md`](./ClaudeDesign/PRODUCT_SPEC.md).
-Brand rules live in [`ClaudeDesign/BRAND_GUIDE.md`](./ClaudeDesign/BRAND_GUIDE.md).
+Full product & functional spec: [`docs/ClaudeDesign/PRODUCT_SPEC.md`](./docs/ClaudeDesign/PRODUCT_SPEC.md).
+Brand rules live in [`docs/ClaudeDesign/BRAND_GUIDE.md`](./docs/ClaudeDesign/BRAND_GUIDE.md).
+
+## Repo layout (monorepo)
+
+The repo is split into a **frontend** and a **backend** under one npm-workspaces
+umbrella. Paths in this document are written relative to these roots:
+
+- **`frontend/`** — the Vite + React app (an npm workspace). Contains `src/`,
+  `public/`, `index.html`, `vite.config.js`, `eslint.config.js`,
+  `.prettierrc.json`. So `src/lib/api.js` ⇒ `frontend/src/lib/api.js`, and the
+  `@/` alias resolves to `frontend/src`.
+- **`backend/`** — Supabase + ops. Contains `supabase/` (migrations, functions,
+  config), `infra/` (Stripe/Cloudinary runbooks), `scripts/`. So
+  `supabase/functions/…` ⇒ `backend/supabase/functions/…`. Supabase CLI commands
+  run from `backend/` (the root `npm run db:*` scripts `cd` there for you).
+- **`docs/`** — `ClaudeDesign/` (spec, brand guide), `Reports/`, `Codex/` (brand
+  assets), `SECURITY_AUDIT.md`.
+- **root** — the umbrella `package.json` (workspaces + delegating scripts),
+  `CLAUDE.md`, and security tooling (`SECURITY.md`, `.github/CODEOWNERS`,
+  `.gitleaks.toml`, `.husky/`). See [`README.md`](./README.md).
+
+Secrets are tree-scoped: frontend `VITE_*` vars (public) in `frontend/.env.local`;
+server secrets in `backend/supabase/functions/.env` (and `backend/.env.keys`),
+never bundled. A pre-commit `gitleaks` scan blocks staged credentials.
 
 ## Tech stack (do not reintroduce TypeScript)
 
@@ -24,24 +47,34 @@ Brand rules live in [`ClaudeDesign/BRAND_GUIDE.md`](./ClaudeDesign/BRAND_GUIDE.m
 
 ## Commands
 
-```bash
-npm install
-npm run dev             # Vite dev server → http://localhost:3000
-npm run build           # production build → dist/
-npm run preview         # preview the build
-npm run lint            # ESLint (flat config; ignores supabase/functions)
+All commands run from the **repo root**; the umbrella `package.json` delegates to
+the `frontend` workspace or to `supabase` in `backend/`.
 
-npm run db:start        # local Postgres/Auth/Storage/Studio (supabase start)
+```bash
+npm install             # one install at the root (npm workspaces)
+npm run dev             # Vite dev server → http://localhost:3000
+npm run build           # production build → frontend/dist/
+npm run preview         # preview the build
+npm run lint            # ESLint (frontend only)
+
+npm run db:start        # local Postgres/Auth/Storage/Studio (cd backend && supabase start)
 npm run db:stop         # stop the local stack
 npm run db:reset        # re-apply all migrations from scratch (supabase db reset)
 npm run db:push         # push migrations to the linked remote project
 npm run functions:serve # serve Edge Functions locally
+
+npm run secrets:scan    # gitleaks secret scan (the pre-commit hook runs it too)
 ```
 
+On a TLS-intercepting network, prefix Node commands with
+`NODE_OPTIONS=--use-system-ca` so installs trust the Windows cert store.
+
 There is **no test framework** configured — no vitest/jest/playwright. Verification
-is manual (see `FUNCTIONAL_TEST_REPORT.md`). Edge Function secrets for local/remote
-are set with `scripts/set-supabase-secrets.ps1` (or `.sh`). Code style is enforced
-by Prettier (`.prettierrc.json`: semicolons, single quotes, trailing commas, 100-col,
+is manual (see `docs/Reports/FUNCTIONAL_TEST_REPORT.md`; `docs/Reports/` also holds
+`GRADING_TEST_REPORT.md` and `META_SETUP.md`, and `docs/SECURITY_AUDIT.md`). Edge
+Function secrets for local/remote are set with `backend/scripts/set-supabase-secrets.ps1`
+(or `.sh`), run from `backend/`. Code style is enforced by Prettier
+(`frontend/.prettierrc.json`: semicolons, single quotes, trailing commas, 100-col,
 2-space) — match it; there is no `format` npm script, run `npx prettier` directly.
 
 ## Architecture
@@ -112,6 +145,12 @@ Single-page React app talking directly to Supabase.
      `subscriptions` rows on Stripe events. Logic in `_shared/stripe.ts`.
 
    App code invokes the JWT-authed functions via Axios (`src/lib/api.js`).
+
+   Cross-cutting helpers live in `_shared/`: `cors.ts` (`corsHeaders(req)` — an
+   **origin allowlist** from `ALLOWED_ORIGINS`/`APP_URL`, not wildcard `*`; sets
+   `Vary: Origin`) and `validate.ts` (`isUuid()` — UUID-validate caller-supplied
+   ids before using them in queries so a bad value returns a generic 400 instead
+   of leaking a Postgres cast error). New functions should use both.
 3. **Publishing is adapter-based.** The shared core `runPublish()` and the
    `PUBLISHERS` map live in **`supabase/functions/_shared/publish.ts`** — both
    `publish-post` and `dispatch-due-posts` delegate to it. The map is keyed by
@@ -130,10 +169,13 @@ Single-page React app talking directly to Supabase.
 - Use design tokens (`var(--…)`), not hardcoded colors/spacing.
 - `lucide-react` for icons. Channels render as generic colored tiles, never
   platform logos (brand rule).
-- **Security headers / CSP** live in `public/_headers` (the production
-  source of truth for static hosts) and are mirrored into `vite.config.js` so
-  dev/preview match production. Editing one (e.g. adding a `connect-src`/`img-src`
-  origin) means editing both — keep them in sync, like the `cld:` prefix.
+- **Security headers / CSP** live in **three** places that must stay in sync:
+  `public/_headers` (read by Netlify/Cloudflare Pages), `vite.config.js` (so
+  dev/preview match production), and **`vercel.json`** at the repo root (Vercel
+  ignores `_headers`, so the deployed app gets its headers from here). Editing one
+  (e.g. adding a `connect-src`/`img-src` origin) means editing all three — keep
+  them in sync, like the `cld:` prefix. `vercel.json` also pins the monorepo build
+  output (`frontend/dist`) and the SPA rewrite.
 
 ## External dependencies (gating)
 
@@ -154,5 +196,6 @@ Single-page React app talking directly to Supabase.
   hold setup runbooks and helper scripts.
 - **Instagram OAuth** (`connect-social`) needs `INSTAGRAM_APP_ID` /
   `INSTAGRAM_APP_SECRET`, `CONNECT_REDIRECT_URI`, and `APP_URL`; the cron path
-  needs `CRON_SECRET`. See `supabase/functions/.env.example` and `META_SETUP.md`.
+  needs `CRON_SECRET`. See `supabase/functions/.env.example` and
+  `docs/Reports/META_SETUP.md`.
 

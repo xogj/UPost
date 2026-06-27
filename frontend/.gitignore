@@ -1,0 +1,12 @@
+# Frontend (Vite) build output
+dist/
+dist-ssr/
+*.local
+
+# Vite cache
+.vite/
+
+# Local env — VITE_* values live here; .env.example is committed, real envs are not
+.env
+.env.local
+.env.*.local

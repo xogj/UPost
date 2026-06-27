@@ -1,0 +1,24 @@
+# Code ownership for required review on GitHub.
+#
+# ACTION REQUIRED: replace @OWNER with the real GitHub username or team
+# (e.g. @your-handle). Until then these rules are inert — GitHub ignores
+# unknown owners. Enable "Require review from Code Owners" in branch protection
+# for the rules below to be enforced.
+#
+# The backend is the security-sensitive surface (RLS migrations, service-role
+# Edge Functions, secret handling), so it requires owner review.
+
+# Default owner for everything in the repo
+*                                   @OWNER
+
+# Backend — Supabase, RLS, Edge Functions, ops runbooks
+/backend/                           @OWNER
+/backend/supabase/migrations/       @OWNER
+/backend/supabase/functions/        @OWNER
+
+# Security-relevant config and policy
+/.github/                           @OWNER
+/SECURITY.md                        @OWNER
+/.gitleaks.toml                     @OWNER
+/.husky/                            @OWNER
+/frontend/public/_headers           @OWNER
