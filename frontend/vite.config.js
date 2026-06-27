@@ -7,8 +7,8 @@ import { fileURLToPath, URL } from 'node:url';
 // matches production and the headers stay verifiable via `npm run preview`.
 const securityHeaders = {
   'Content-Security-Policy':
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; " +
-    "img-src 'self' data: blob: https://res.cloudinary.com; font-src 'self' data:; " +
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+    "img-src 'self' data: blob: https://res.cloudinary.com; font-src 'self' data: https://fonts.gstatic.com; " +
     "connect-src 'self' https: wss:; frame-ancestors 'none'; base-uri 'self'; " +
     "form-action 'self' https://checkout.stripe.com https://billing.stripe.com; object-src 'none'",
   'X-Frame-Options': 'DENY',
