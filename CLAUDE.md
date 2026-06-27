@@ -169,10 +169,13 @@ Single-page React app talking directly to Supabase.
 - Use design tokens (`var(--…)`), not hardcoded colors/spacing.
 - `lucide-react` for icons. Channels render as generic colored tiles, never
   platform logos (brand rule).
-- **Security headers / CSP** live in `public/_headers` (the production
-  source of truth for static hosts) and are mirrored into `vite.config.js` so
-  dev/preview match production. Editing one (e.g. adding a `connect-src`/`img-src`
-  origin) means editing both — keep them in sync, like the `cld:` prefix.
+- **Security headers / CSP** live in **three** places that must stay in sync:
+  `public/_headers` (read by Netlify/Cloudflare Pages), `vite.config.js` (so
+  dev/preview match production), and **`vercel.json`** at the repo root (Vercel
+  ignores `_headers`, so the deployed app gets its headers from here). Editing one
+  (e.g. adding a `connect-src`/`img-src` origin) means editing all three — keep
+  them in sync, like the `cld:` prefix. `vercel.json` also pins the monorepo build
+  output (`frontend/dist`) and the SPA rewrite.
 
 ## External dependencies (gating)
 
