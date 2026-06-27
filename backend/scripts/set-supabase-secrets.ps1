@@ -2,8 +2,9 @@
 # project. Skips blank values, comments, and the locally-only SUPABASE_URL /
 # SUPABASE_SERVICE_ROLE_KEY (those are injected by the hosted runtime).
 #
-# Usage:  pwsh scripts/set-supabase-secrets.ps1
-#         pwsh scripts/set-supabase-secrets.ps1 -EnvFile supabase/functions/.env
+# Run from the backend/ directory (paths are relative to it).
+# Usage:  cd backend; pwsh scripts/set-supabase-secrets.ps1
+#         cd backend; pwsh scripts/set-supabase-secrets.ps1 -EnvFile supabase/functions/.env
 
 param(
   [string]$EnvFile = "supabase/functions/.env"

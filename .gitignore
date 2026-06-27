@@ -1,38 +1,29 @@
-# dependencies
+# Root ignores for the UPost monorepo.
+# Per-side build/secret ignores live in frontend/.gitignore and backend/.gitignore.
+
+# Dependencies — hoisted to the workspace root by npm workspaces
 node_modules/
 
-# builds
-dist/
-dist-ssr/
-
-# env & secrets
+# Local env & secrets (patterns without a slash match at any depth)
 .env
 .env.local
 .env.*.local
-supabase/functions/.env
-supabase/functions/.env.local
+.env.keys
 
-# supabase local stack
-supabase/.branches/
-supabase/.temp/
+# Cloudinary onboarding secrets — never commit
+Cloudinary/
+cloudinary_onboarding.cjs
+cloudinary_onboarding.py
 
-# logs
+# Logs
 *.log
 npm-debug.log*
 pnpm-debug.log*
 yarn-debug.log*
 
-# os / editor
+# OS / editor
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
-
-
-.env.keys
-
-
-Cloudinary 
-cloudinary_onboarding.cjs 
-cloudinary_onboarding.py 

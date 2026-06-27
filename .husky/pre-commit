@@ -1,0 +1,54 @@
+# UPost pre-commit secret guard.
+# Prefers gitleaks when installed; otherwise falls back to a built-in regex scan
+# so the guard still works on machines without the Go binary (e.g. Windows dev).
+# Bypass (discouraged) with: git commit --no-verify
+
+set -eu
+
+if command -v gitleaks >/dev/null 2>&1; then
+  exec gitleaks protect --staged --redact --config .gitleaks.toml
+fi
+
+# --- Fallback: scan staged ADDED lines for common secret patterns ---
+diff=$(git diff --cached --no-color --unified=0 --diff-filter=ACMR)
+[ -z "$diff" ] && exit 0
+
+# Added lines only ('+' but not the '+++' file header).
+added=$(printf '%s\n' "$diff" | grep -E '^\+' | grep -vE '^\+\+\+' || true)
+[ -z "$added" ] && exit 0
+
+# One regex per line; newline-delimited so patterns may contain spaces.
+patterns='ghp_[0-9A-Za-z]{36}
+github_pat_[0-9A-Za-z_]{60,}
+gho_[0-9A-Za-z]{36}
+sk_(live|test)_[0-9A-Za-z]{16,}
+rk_(live|test)_[0-9A-Za-z]{16,}
+whsec_[0-9A-Za-z]{16,}
+AKIA[0-9A-Z]{16}
+-----BEGIN [A-Z ]*PRIVATE KEY-----
+eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'
+
+hits=0
+OLD_IFS=$IFS
+IFS='
+'
+for pat in $patterns; do
+  [ -z "$pat" ] && continue
+  match=$(printf '%s\n' "$added" | grep -nE -e "$pat" || true)
+  if [ -n "$match" ]; then
+    echo "  potential secret matching /$pat/:"
+    printf '%s\n' "$match" | sed 's/^/      /'
+    hits=1
+  fi
+done
+IFS=$OLD_IFS
+
+if [ "$hits" -ne 0 ]; then
+  echo ""
+  echo "Commit blocked by the UPost secret guard (.husky/pre-commit)."
+  echo "Scrub the value (use an env var / .env.example placeholder) and re-commit."
+  echo "If this is a confirmed false positive: git commit --no-verify"
+  exit 1
+fi
+
+exit 0

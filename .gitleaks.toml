@@ -1,0 +1,23 @@
+# gitleaks configuration for the UPost monorepo.
+#   npm run secrets:scan        -> full working-tree / history scan (CI-friendly)
+#   gitleaks protect --staged   -> what .husky/pre-commit runs when gitleaks exists
+#
+# gitleaks is optional locally — the pre-commit hook has a built-in regex
+# fallback. Install it (or run it in CI) for the full rule set.
+
+title = "UPost gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholders in committed example/config files are not real secrets"
+paths = [
+  '''.*\.env\.example$''',
+  '''.*/_headers$''',
+]
+regexes = [
+  '''YOUR-PROJECT-REF''',
+  '''your-anon-public-key''',
+  '''your-cloudinary-cloud-name''',
+]

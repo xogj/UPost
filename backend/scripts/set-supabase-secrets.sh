@@ -2,7 +2,8 @@
 # Push server secrets from supabase/functions/.env to the linked Supabase
 # project. Skips blanks, comments, and runtime-injected SUPABASE_* vars.
 #
-# Usage:  bash scripts/set-supabase-secrets.sh [path/to/.env]
+# Run from the backend/ directory (paths are relative to it).
+# Usage:  (cd backend && bash scripts/set-supabase-secrets.sh [path/to/.env])
 set -euo pipefail
 
 ENV_FILE="${1:-supabase/functions/.env}"

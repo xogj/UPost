@@ -1,0 +1,10 @@
+# Supabase local stack
+supabase/.branches/
+supabase/.temp/
+
+# Edge Function secrets — .env.example is committed, real .env is not
+supabase/functions/.env
+supabase/functions/.env.local
+
+# Server secret bundle (service-role key, API secrets, OAuth secrets)
+.env.keys
